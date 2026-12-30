@@ -24,7 +24,7 @@ export function getCurrentUser() {
 
 export function getAuthErrorMessage(error) {
   if (error.message === 'Authentication is not configured. Set the Parse environment variables.') {
-    return 'Authentication is not configured. Add your Parse credentials to .env.';
+    return 'Authentication is not configured. Add your Parse credentials to the active .env file.';
   }
 
   if (error.code === 101) {

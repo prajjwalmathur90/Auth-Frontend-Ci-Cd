@@ -1,4 +1,4 @@
-name: "CI CD Pipeline for Auth Frontend App"
+name: "CI CD Pipeline for Auth Frontend App (Pre-Prod)"
 
 on:
   workflow_dispatch:
@@ -31,8 +31,12 @@ jobs:
       - name: List directory
         run: ls
 
-      - name: Create project build
-        run: npm run build
+      - name: Create staging build
+        env:
+          VITE_PARSE_APPLICATION_ID: ${{ secrets.VITE_PARSE_APPLICATION_ID }}
+          VITE_PARSE_JAVASCRIPT_KEY: ${{ secrets.VITE_PARSE_JAVASCRIPT_KEY }}
+          VITE_PARSE_SERVER_URL: ${{ secrets.VITE_PARSE_SERVER_URL }}
+        run: npm run build:staging
 
       - name: Deploy to Vercel
         run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }} --confirm --name=cicdproject

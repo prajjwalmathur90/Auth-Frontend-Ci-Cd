@@ -17,7 +17,13 @@ A small React + Vite authentication app using the official Parse JavaScript SDK 
 
 ## Configure environment variables
 
-Fill in your Back4App credentials in the single `.env` file in the project root:
+Configure your Back4App credentials per environment (all `.env*` files are ignored by Git):
+
+- `.env` for local `npm run dev`
+- `.env.staging` for `npm run build:staging` (used by `.github/workflows/preprod.yml`)
+- `.env.production` for `npm run build` and `npm run build:production` (used by `.github/workflows/production.yml`)
+
+Each file must define:
 
 ```dotenv
 VITE_PARSE_APPLICATION_ID=your-application-id
@@ -25,9 +31,9 @@ VITE_PARSE_JAVASCRIPT_KEY=your-javascript-key
 VITE_PARSE_SERVER_URL=https://parseapi.back4app.com/
 ```
 
-Vite loads `.env` in all modes (`npm run dev`, `npm run build`, `npm run build:staging`, and `npm run build:production`) and exposes `VITE_` variables in the browser bundle. Use only the public JavaScript Key; never put the Back4App Master Key in `.env`. The `.env` file is ignored by Git; configure real values locally or via CI secrets.
+Vite loads `.env` first and overrides values with `.env.[mode]` when building in `staging` or `production` mode. It exposes `VITE_` variables in the browser bundle—use only the public JavaScript Key, never the Back4App Master Key. For CI/CD and hosting deployments, configure these values in your GitHub Environment secrets (`Pre-Prod` / `Production`) and hosting provider environment settings.
 
-Replace the placeholder values in `.env` with your Back4App credentials before running the app or building for deployment.
+Replace the placeholder values in `.env.staging` and `.env.production` with credentials for the corresponding Back4App apps before running local builds.
 
 ## Install and run
 

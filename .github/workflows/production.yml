@@ -1,0 +1,42 @@
+name: "CI CD Pipeline for Auth Frontend App (Production)"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    environment: Production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Check Node installation
+        run: |
+          node --version
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install vercel CLI
+        run: npm install -g vercel
+
+      - name: List directory
+        run: ls
+
+      - name: Create production build
+        env:
+          VITE_PARSE_APPLICATION_ID: ${{ secrets.VITE_PARSE_APPLICATION_ID }}
+          VITE_PARSE_JAVASCRIPT_KEY: ${{ secrets.VITE_PARSE_JAVASCRIPT_KEY }}
+          VITE_PARSE_SERVER_URL: ${{ secrets.VITE_PARSE_SERVER_URL }}
+        run: npm run build:production
+
+      - name: Deploy to Vercel
+        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }} --confirm --name=auth-project
