@@ -6,6 +6,7 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    environment: Pre-Prod
 
     steps:
       - name: Checkout code
@@ -24,8 +25,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install vercel CLI
+        run: npm install -g vercel
+
       - name: List directory
         run: ls
 
       - name: Create project build
         run: npm run build
+
+      - name: Deploy to Vercel
+        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }} --confirm --name=cicdproject
